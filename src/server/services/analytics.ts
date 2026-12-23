@@ -94,8 +94,12 @@ export async function cohorts(now: Date, months: number) {
       from first f cross join generate_series(0, ${months - 1}::int) k
       where f.cohort >= ${iso(starts[0]!)} at time zone 'UTC' and f.cohort + make_interval(months => k) <= ${iso(now)} at time zone 'UTC')
     select to_char(g.cohort, 'YYYY-MM') as cohort, g.k::int, count(*)::int as size,
-      count(*) filter (where exists (select 1 from bal b where b.customer_id = g.customer_id and b.bal > 0 and b.occurred_at <= g.at and (b.until is null or b.until > g.at)))::int as kept
-    from grid g group by 1, 2 order by 1, 2`);
+      count(b.customer_id)::int as kept
+    from grid g
+    -- Balance intervals of one customer never overlap, so this matches at most one row per cell.
+    -- A join lets Postgres hash on customer_id; the earlier EXISTS form rescanned the ledger for every cell.
+    left join bal b on b.customer_id = g.customer_id and b.bal > 0 and b.occurred_at <= g.at and (b.until is null or b.until > g.at)
+    group by 1, 2 order by 1, 2`);
   const map = new Map<string, { cohort: string; size: number; kept: number[] }>();
   for (const r of data) {
     if (!map.has(r.cohort)) map.set(r.cohort, { cohort: r.cohort, size: r.size, kept: [] });
