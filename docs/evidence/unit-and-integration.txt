@@ -1,0 +1,102 @@
+
+ RUN  v5.1.2 /home/user/planpulse
+
+ ✓ |unit| tests/unit/billing-math.test.ts > billing periods > returns to the anchor day after a short month 2ms
+ ✓ |unit| tests/unit/billing-math.test.ts > billing periods > uses 29 February in leap years and crosses the year end 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > billing periods > moves a 29 February annual start to the 28th in common years 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > MRR > counts seats, and one twelfth of an annual price 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > overage > 0 units cost 0 cents 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > overage > 50000 units cost 0 cents 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > overage > 50001 units cost 100 cents 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > overage > 51000 units cost 100 cents 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > overage > 51001 units cost 200 cents 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > proration > credits and charges the same share of the period 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > proration > clamps outside the period 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > payment retries > waits 3, 5 then 7 days and stops after the fourth failure 0ms
+ ✓ |unit| tests/unit/billing-math.test.ts > payment retries > answers the same way every time for each card 0ms
+ ✓ |unit| tests/unit/rules.test.ts > permissions > gives admins everything and analysts nothing that writes 2ms
+ ✓ |unit| tests/unit/rules.test.ts > permissions > keeps team and audit access to admins 1ms
+ ✓ |unit| tests/unit/rules.test.ts > CSV > quotes separators and quotes 0ms
+ ✓ |unit| tests/unit/rules.test.ts > CSV > neutralises spreadsheet formulas but leaves negative numbers alone 0ms
+ ✓ |unit| tests/unit/rules.test.ts > request schemas > normalises email and country 5ms
+ ✓ |unit| tests/unit/rules.test.ts > request schemas > rejects unknown fields, empty patches and bad quantities 4ms
+ ✓ |integration| tests/integration/analytics.test.ts > figures worked out by hand > reports MRR, churn and customers 26ms
+ ✓ |integration| tests/integration/analytics.test.ts > figures worked out by hand > tracks retention per cohort 3ms
+ ✓ |integration| tests/integration/analytics.test.ts > figures worked out by hand > lists the overdue account with its reason 19ms
+ ✓ |integration| tests/integration/analytics.test.ts > figures worked out by hand > gives the same answer for a past date after later changes 5ms
+ ✓ |integration| tests/integration/analytics.test.ts > a generated year of business > passes every cross-table check 3ms
+ ✓ |integration| tests/integration/analytics.test.ts > a generated year of business > agrees on MRR across the ledger, the plan mix, the customer list and the formula 16ms
+ ✓ |integration| tests/integration/analytics.test.ts > a generated year of business > detects tampering 4ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > subscribing and renewing > charges at once without a trial and records new MRR 205ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > subscribing and renewing > catches up several missed periods, each dated when it was due 231ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > subscribing and renewing > never bills a period twice, even when runs overlap 546ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > subscribing and renewing > bills the first period when a trial ends and counts no MRR before that 214ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > subscribing and renewing > ends a trial canceled early without an invoice, and gives no second trial 202ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > usage > adds overage from the finished period to the next invoice 204ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > usage > ignores a repeated key and refuses the same key with other data 176ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > usage > counts simultaneous sends of one key once 174ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > usage > refuses usage dated in the future or in a period already invoiced 194ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > failed payments > retries on days 3, 8 and 15, then writes off and ends the subscription 173ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > failed payments > recovers when a retry succeeds 154ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > failed payments > lets a manual retry fail without using up an automatic attempt 151ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > failed payments > keeps new subscriptions blocked while old invoices are open 176ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > plan changes > charges the prorated difference on an upgrade, exactly as previewed 157ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > plan changes > turns a downgrade into credit that the next invoice uses 169ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > plan changes > starts a new period when moving from monthly to annual 140ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > plan changes > refuses changes while past due, while canceling, to an archived plan, or to nothing new 159ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > canceling > keeps MRR until the period ends, and can be withdrawn 149ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > canceling > bills outstanding overage in a final invoice 149ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > guarantees held by the database > refuses edits and deletes on append-only tables 141ms
+ ✓ |integration| tests/integration/billing-engine.test.ts > guarantees held by the database > allows one live subscription per customer when two requests race 140ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET customers 37ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST customers 7ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET customer 9ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > PATCH customer 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET plans 9ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST plans 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > PATCH plan 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST subscriptions 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST change 7ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST preview 4ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST cancel 4ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST resume 6ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET usage 10ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST usage 4ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET invoices 10ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET invoice 7ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST pay 6ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST void 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST billing run 11ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET events 10ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET clock 7ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST clock 4ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET integrity 16ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET overview 23ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET cohorts 10ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET at-risk 9ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET exports 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET audit 6ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > GET users 5ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > POST users 4ms
+ ✓ |integration| tests/integration/api.test.ts > role-based access > PATCH user 6ms
+ ✓ |integration| tests/integration/api.test.ts > signing in > sets a protected cookie and ends the session on sign-out 94ms
+ ✓ |integration| tests/integration/api.test.ts > signing in > gives the same answer for a wrong password and an unknown email, then locks after five 524ms
+ ✓ |integration| tests/integration/api.test.ts > bad requests > explains what is wrong, field by field 3ms
+ ✓ |integration| tests/integration/api.test.ts > bad requests > handles malformed JSON, oversized bodies, unknown ids and bad query strings 10ms
+ ✓ |integration| tests/integration/api.test.ts > bad requests > blocks writes coming from another site 0ms
+ ✓ |integration| tests/integration/api.test.ts > bad requests > turns duplicates into 409 7ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > runs a customer from sign-up to cancellation and leaves an audit trail 77ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > locks plan pricing after first use but still allows a rename 8ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > records nothing when the change itself fails 5ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > refuses to edit or delete audit records 5ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > accepts the scheduler secret and refuses a wrong one 6ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > advances the simulated clock and bills what became due 46ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > exports CSV and records who took it 5ms
+ ✓ |integration| tests/integration/api.test.ts > business rules through the API > answers health checks without signing in 1ms
+ ✓ |integration| tests/integration/api.test.ts > team management > signs people out when their role changes, and protects the last admin 100ms
+
+ Test Files  5 passed (5)
+      Tests  93 passed (93)
+   Start at  11:53:32
+   Duration  13.28s (tests 91%, import 8%, transform 1%)
+

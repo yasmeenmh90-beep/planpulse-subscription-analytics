@@ -56,7 +56,7 @@ describe("role-based access", () => {
     ["POST cancel", cancelR.POST, "POST", ["admin", "billing"]], ["POST resume", resumeR.POST, "POST", ["admin", "billing"]],
     ["GET usage", usageR.GET, "GET", everyone], ["POST usage", usageR.POST, "POST", ["admin", "support"]],
     ["GET invoices", invoicesR.GET, "GET", everyone], ["GET invoice", invoiceR.GET, "GET", everyone], ["POST pay", payR.POST, "POST", ["admin", "billing"]], ["POST void", voidR.POST, "POST", ["admin", "billing"]],
-    ["GET events", eventsR.GET, "GET", everyone], ["GET clock", clockR.GET, "GET", everyone], ["POST clock", clockR.POST, "POST", ["admin", "billing"]], ["GET integrity", integrityR.GET, "GET", ["admin", "billing"]],
+    ["POST billing run", runR.POST, "POST", ["admin", "billing"]], ["GET events", eventsR.GET, "GET", everyone], ["GET clock", clockR.GET, "GET", everyone], ["POST clock", clockR.POST, "POST", ["admin", "billing"]], ["GET integrity", integrityR.GET, "GET", ["admin", "billing"]],
     ["GET overview", overviewR.GET, "GET", ["admin", "billing", "analyst"]], ["GET cohorts", cohortsR.GET, "GET", ["admin", "billing", "analyst"]], ["GET at-risk", atRisk.GET, "GET", ["admin", "billing", "analyst"]],
     ["GET exports", exportsR.GET, "GET", ["admin", "billing", "analyst"]], ["GET audit", auditR.GET, "GET", ["admin"]],
     ["GET users", usersR.GET, "GET", ["admin"]], ["POST users", usersR.POST, "POST", ["admin"]], ["PATCH user", userR.PATCH, "PATCH", ["admin"]],

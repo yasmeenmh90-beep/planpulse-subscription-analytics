@@ -1,0 +1,10 @@
+Running 6 tests using 1 worker
+
+  ✓  1 tests/e2e/app.spec.ts:13:5 › a wrong password is refused and signed-out visitors are sent to sign in (609ms)
+  ✓  2 tests/e2e/app.spec.ts:22:5 › the overview answers what changed and who to contact (972ms)
+  ✓  3 tests/e2e/app.spec.ts:31:5 › a customer goes from sign-up through upgrade to cancellation (1.9s)
+  ✓  4 tests/e2e/app.spec.ts:77:5 › a declined card is chased, then recovered by hand (2.0s)
+  ✓  5 tests/e2e/app.spec.ts:112:5 › each role sees only its own controls (1.2s)
+  ✓  6 tests/e2e/app.spec.ts:128:5 › pages pass automated accessibility checks and fit a phone (8.2s)
+
+  6 passed (20.6s)
