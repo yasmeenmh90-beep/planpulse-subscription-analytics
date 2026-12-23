@@ -5,7 +5,7 @@ Recorded on 23 December 2026 with Node.js 22.24 and PostgreSQL 16 on Linux. Raw 
 | Suite | Result | Command |
 |---|---|---|
 | Unit and integration | 93 passed | `npm test` |
-| Browser (Chromium) | 6 passed | `npm run test:e2e` |
+| Browser (Chromium) | 8 passed | `npm run test:e2e` |
 | Type check and lint | No errors or warnings | `npm run typecheck`, `npm run lint` |
 
 Integration tests call the real route handlers against a real PostgreSQL database. Nothing is mocked except the payment gateway, which is part of the product.
@@ -20,7 +20,7 @@ Integration tests call the real route handlers against a real PostgreSQL databas
 - **Requests:** malformed JSON, oversized body, unknown fields, invalid IDs, duplicate emails, a foreign origin.
 - **Access:** 31 endpoint and method pairs, each called signed out and as all four roles.
 - **Analytics:** figures checked against a small case worked out by hand, then reconciled over a generated year. A tampered row is detected.
-- **Screens:** automated WCAG 2 A and AA checks (axe) on seven pages, and no sideways scrolling at 390 px. Automated checks do not replace testing with a screen reader, which was not done.
+- **Screens:** automated WCAG 2 A and AA checks (axe) on the sign-in page and seven app pages in light and dark themes, and no sideways scrolling at 390 px. Automated checks do not replace testing with a screen reader, which was not done.
 
 ## Benchmark
 
@@ -49,4 +49,4 @@ The retention query rescanned the ledger for every cell. A join fixed it. The be
 
 - A clean clone was installed, migrated, seeded, tested and built using the README commands.
 - The Docker Compose services were started together: migrations ran, the app reported healthy, the scheduler completed a run, seeding and sign-in worked. In the build sandbox the images needed one extra line to trust its network proxy; the committed `Dockerfile` does not contain it.
-- The GitHub Actions workflow has **not** run yet, because the project has not been pushed to GitHub.
+- GitHub Actions runs the same checks on every push. The badge in the README shows the latest result.

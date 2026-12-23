@@ -1,10 +1,12 @@
-Running 6 tests using 1 worker
+Running 8 tests using 1 worker
 
-  ✓  1 tests/e2e/app.spec.ts:13:5 › a wrong password is refused and signed-out visitors are sent to sign in (609ms)
-  ✓  2 tests/e2e/app.spec.ts:22:5 › the overview answers what changed and who to contact (972ms)
-  ✓  3 tests/e2e/app.spec.ts:31:5 › a customer goes from sign-up through upgrade to cancellation (1.9s)
-  ✓  4 tests/e2e/app.spec.ts:77:5 › a declined card is chased, then recovered by hand (2.0s)
-  ✓  5 tests/e2e/app.spec.ts:112:5 › each role sees only its own controls (1.2s)
-  ✓  6 tests/e2e/app.spec.ts:128:5 › pages pass automated accessibility checks and fit a phone (8.2s)
+  ✓  1 tests/e2e/app.spec.ts:13:5 › a wrong password is refused and signed-out visitors are sent to sign in (702ms)
+  ✓  2 tests/e2e/app.spec.ts:22:5 › the overview answers what changed and who to contact (1.1s)
+  ✓  3 tests/e2e/app.spec.ts:31:5 › a customer goes from sign-up through upgrade to cancellation (3.6s)
+  ✓  4 tests/e2e/app.spec.ts:78:5 › a declined card is chased, then recovered by hand (3.3s)
+  ✓  5 tests/e2e/app.spec.ts:113:5 › the chosen theme is remembered (393ms)
+  ✓  6 tests/e2e/app.spec.ts:121:5 › each role sees only its own controls (1.5s)
+  ✓  7 tests/e2e/app.spec.ts:137:53 › pages pass automated accessibility checks and fit a phone, light theme (9.5s)
+  ✓  8 tests/e2e/app.spec.ts:137:53 › pages pass automated accessibility checks and fit a phone, dark theme (9.8s)
 
-  6 passed (20.6s)
+  8 passed (37.9s)

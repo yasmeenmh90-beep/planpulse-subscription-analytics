@@ -10,7 +10,7 @@
 - **Canceling after final non-payment** does not bill unpaid overage from that period.
 - **Sign-in lockout is per email,** so someone could lock a colleague out for 15 minutes. There is no password reset by email, single sign-on or two-step verification.
 - **The content security policy does not restrict scripts.** That needs per-request nonces.
-- **Light theme only.** No testing with a screen reader or with real users.
+- **Not tested** with a screen reader or with real users.
 - **`npm audit` reports 4 moderate issues in a development tool** (`drizzle-kit`, through an old `esbuild`). It is not part of the running app. The Docker `tools` image does contain it.
 
 ## Roadmap

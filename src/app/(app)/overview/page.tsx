@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { CashChart, CohortTable, MovementChart, MrrChart, PlanMix } from "@/components/charts";
+import { CashChart, CohortTable, MovementChart, MrrChart, MrrHero, PlanMix } from "@/components/charts";
 import { useCan } from "@/components/session";
 import { Badge, Card, Load, PageHeader, type Tone } from "@/components/ui";
 import { useApi } from "@/lib/api";
@@ -34,15 +34,18 @@ export default function OverviewPage() {
         </details>
       </PageHeader>
 
-      <Load q={o} rows={3}>{() => (
-        <dl className="card grid grid-cols-2 gap-px overflow-hidden bg-line md:grid-cols-3 xl:grid-cols-6">
-          <Kpi label="MRR" value={money(k!.mrrCents, { whole: true })} delta={k!.mrrChange30d === null ? null : { good: k!.mrrChange30d >= 0, text: `${k!.mrrChange30d >= 0 ? "Up" : "Down"} ${pct(Math.abs(k!.mrrChange30d))} in 30 days` }} />
-          <Kpi label="Annual run rate" value={money(k!.arrCents, { whole: true })} note="MRR times 12" />
-          <Kpi label="Paying customers" value={num(k!.payingCustomers)} delta={{ good: k!.payingCustomersChange30d >= 0, text: `${k!.payingCustomersChange30d >= 0 ? "Up" : "Down"} ${Math.abs(k!.payingCustomersChange30d)} in 30 days` }} />
-          <Kpi label="Customer churn, 30 days" value={pct(k!.churn30d)} note={`${k!.churnedCustomers30d} lost. Previous 30 days: ${pct(k!.churnPrev30d)}`} />
-          <Kpi label="Net revenue retention" value={pct(k!.nrr12m)} note="Customers from a year ago" />
-          <Kpi label="Trial conversion" value={pct(k!.trialConversion90d, 0)} note={`${k!.trialsEnded90d} trials ended in 90 days`} />
-        </dl>
+      <Load q={o} rows={3}>{(d) => (
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <MrrHero data={d.series} mrrCents={k!.mrrCents} change={k!.mrrChange30d} asOf={date(d.asOf)} />
+          <dl className="card grid grid-cols-2 gap-px overflow-hidden bg-line! md:grid-cols-3">
+            <Kpi label="Annual run rate" value={money(k!.arrCents, { whole: true })} note="MRR times 12" />
+            <Kpi label="Paying customers" value={num(k!.payingCustomers)} delta={{ good: k!.payingCustomersChange30d >= 0, text: `${k!.payingCustomersChange30d >= 0 ? "Up" : "Down"} ${Math.abs(k!.payingCustomersChange30d)} in 30 days` }} />
+            <Kpi label="Average per customer" value={k!.arpaCents === null ? "n/a" : money(k!.arpaCents, { whole: true })} note="MRR per paying customer" />
+            <Kpi label="Churn, 30 days" value={pct(k!.churn30d)} note={`${k!.churnedCustomers30d} lost. Before that: ${pct(k!.churnPrev30d)}`} />
+            <Kpi label="Net revenue retention" value={pct(k!.nrr12m)} note="Customers from a year ago" />
+            <Kpi label="Trial conversion" value={pct(k!.trialConversion90d, 0)} note={`${k!.trialsEnded90d} ended in 90 days`} />
+          </dl>
+        </div>
       )}</Load>
 
       <div className="mt-6">
@@ -66,7 +69,7 @@ export default function OverviewPage() {
         <fieldset className="flex rounded-md border border-line-strong bg-surface p-0.5 text-sm">
           <legend className="sr-only">Period for the charts below</legend>
           {[3, 6, 12].map((m) => (
-            <label key={m} className={`cursor-pointer rounded px-3 py-1.5 font-medium has-focus-visible:outline-2 has-focus-visible:outline-accent ${months === m ? "bg-accent text-white" : "text-ink-2 hover:text-ink"}`}>
+            <label key={m} className={`cursor-pointer rounded px-3 py-1.5 font-medium has-focus-visible:outline-2 has-focus-visible:outline-accent ${months === m ? "bg-solid text-white" : "text-ink-2 hover:text-ink"}`}>
               <input type="radio" name="months" className="sr-only" checked={months === m} onChange={() => setMonths(m)} />{m} months
             </label>))}
         </fieldset>

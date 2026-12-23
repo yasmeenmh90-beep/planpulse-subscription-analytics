@@ -29,10 +29,16 @@ export function Card({ title, note, action, children, flush }: { title?: ReactNo
   );
 }
 
-const TONES = { good: "bg-good-wash text-good", warn: "bg-warn-wash text-warn", bad: "bg-bad-wash text-bad", info: "bg-accent-wash text-accent-deep", quiet: "bg-plane text-ink-2" } as const;
+/** Two initials on a quiet tile. Decorative, because the name is always beside it. */
+export function Avatar({ name, large }: { name: string; large?: boolean }) {
+  const initials = name.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
+  return <span aria-hidden className={`grid shrink-0 place-items-center rounded-lg bg-accent-wash font-semibold text-accent-ink ${large ? "size-11 text-base" : "size-9 text-xs"}`}>{initials}</span>;
+}
+
+const TONES = { good: "bg-good-wash text-good", warn: "bg-warn-wash text-warn", bad: "bg-bad-wash text-bad", info: "bg-accent-wash text-accent-ink", quiet: "bg-plane text-ink-2" } as const;
 export type Tone = keyof typeof TONES;
 export const Badge = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
-  <span className={`inline-flex whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium ${TONES[tone]}`}>{children}</span>
+  <span className={`inline-flex whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ${TONES[tone]}`}>{children}</span>
 );
 const STATUS: Record<string, [Tone, string]> = {
   active: ["good", "Active"], trialing: ["info", "In trial"], past_due: ["bad", "Past due"], canceled: ["quiet", "Canceled"], none: ["quiet", "No subscription"],
@@ -101,7 +107,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); return () => d.close(); }, []);
   return (
     <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }}
-      className="w-[min(34rem,calc(100vw-2rem))] rounded-lg bg-surface p-0 text-ink shadow-xl">
+      className="w-[min(34rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-ink shadow-xl">
       <div className="p-6">
         <h2 id={id} className="mb-4 text-lg font-semibold">{title}</h2>
         {children}

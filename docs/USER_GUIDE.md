@@ -16,6 +16,8 @@
 
 **See who did something.** Audit log, then open an entry to see the record before and after.
 
+**Switch theme.** Use Dark theme or Light theme at the bottom of the menu. The app follows your system setting until you choose.
+
 ## Simulated cards
 
 | Card | What happens |

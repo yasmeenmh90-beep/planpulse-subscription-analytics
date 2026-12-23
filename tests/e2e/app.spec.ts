@@ -51,6 +51,7 @@ test("a customer goes from sign-up through upgrade to cancellation", async ({ pa
   await page.getByRole("button", { name: "Record usage" }).click();
   await dialog.getByLabel("Units used").fill("12000");
   await dialog.getByRole("button", { name: "Record usage" }).click();
+  await expect(page.getByText("Usage recorded")).toBeVisible();
   await expect(page.getByText(/12,000 of/)).toBeVisible();
 
   await page.getByRole("button", { name: "Change plan" }).click();
@@ -109,6 +110,14 @@ test("a declined card is chased, then recovered by hand", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Active/ })).toBeVisible();
 });
 
+test("the chosen theme is remembered", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Light theme" })).toBeVisible();
+});
+
 test("each role sees only its own controls", async ({ page }) => {
   await signIn(page, "support");
   await expect(page.getByRole("link", { name: "Overview" })).toHaveCount(0);
@@ -125,8 +134,12 @@ test("each role sees only its own controls", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Add customer" })).toHaveCount(0);
 });
 
-test("pages pass automated accessibility checks and fit a phone", async ({ page }) => {
+for (const theme of ["light", "dark"] as const) test(`pages pass automated accessibility checks and fit a phone, ${theme} theme`, async ({ page }) => {
   test.setTimeout(60_000);
+  await page.emulateMedia({ colorScheme: theme });
+  await page.goto("/login");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations.map((v) => v.id)).toEqual([]);
   await signIn(page, "admin");
   for (const path of ["overview", "customers", "plans", "invoices", "billing", "team", "audit"]) {
     await page.goto(`/${path}`);

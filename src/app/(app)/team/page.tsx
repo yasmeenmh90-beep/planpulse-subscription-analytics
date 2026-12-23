@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useCan, useMe } from "@/components/session";
-import { Badge, ErrorNote, FormActions, formValues, Input, Load, Modal, PageHeader, Select } from "@/components/ui";
+import { Avatar, Badge, ErrorNote, FormActions, formValues, Input, Load, Modal, PageHeader, Select } from "@/components/ui";
 import { useAction, useApi } from "@/lib/api";
 import { date } from "@/lib/format";
 import { ROLE_LABEL, ROLE_SUMMARY, ROLES, type Role } from "@/lib/permissions";
@@ -18,7 +18,7 @@ export default function TeamPage() {
       <PageHeader title="Team" sub="Who can sign in and what they can do"><button className="btn btn-primary" onClick={() => setEdit("new")}>Add team member</button></PageHeader>
       <div className="card overflow-hidden"><Load q={q}>{(d) => (
         <div className="overflow-x-auto"><table className="table"><thead><tr><th>Name</th><th>Role</th><th>Access</th><th>Added</th><th><span className="sr-only">Actions</span></th></tr></thead>
-          <tbody>{d.items.map((u) => <tr key={u.id}><td><span className="font-medium">{u.name}{u.id === me.id && " (you)"}</span><span className="block text-ink-2">{u.email}</span></td><td>{ROLE_LABEL[u.role]}<span className="block text-ink-2">{ROLE_SUMMARY[u.role]}</span></td><td><Badge tone={u.active ? "good" : "quiet"}>{u.active ? "Can sign in" : "Deactivated"}</Badge></td><td className="whitespace-nowrap">{date(u.createdAt)}</td><td className="text-right"><button className="link" onClick={() => setEdit(u)}>Edit<span className="sr-only"> {u.name}</span></button></td></tr>)}</tbody></table></div>)}</Load></div>
+          <tbody>{d.items.map((u) => <tr key={u.id}><td><span className="flex items-center gap-3"><Avatar name={u.name} /><span><span className="font-medium">{u.name}{u.id === me.id && " (you)"}</span><span className="block text-ink-2">{u.email}</span></span></span></td><td>{ROLE_LABEL[u.role]}<span className="block text-ink-2">{ROLE_SUMMARY[u.role]}</span></td><td><Badge tone={u.active ? "good" : "quiet"}>{u.active ? "Can sign in" : "Deactivated"}</Badge></td><td className="whitespace-nowrap">{date(u.createdAt)}</td><td className="text-right"><button className="link" onClick={() => setEdit(u)}>Edit<span className="sr-only"> {u.name}</span></button></td></tr>)}</tbody></table></div>)}</Load></div>
       {edit && <UserForm user={edit === "new" ? undefined : edit} onClose={() => setEdit(null)} />}
     </>
   );

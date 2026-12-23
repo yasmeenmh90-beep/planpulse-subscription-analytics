@@ -33,6 +33,16 @@ export function useApi<T>(path: string | null, options?: SWRConfiguration<T, Api
   return useSWR<T, ApiError>(path, (p: string) => api<T>(p), { keepPreviousData: true, shouldRetryOnError: false, revalidateOnFocus: false, ...options });
 }
 
+const DONE: [method: string, path: RegExp, message: string][] = [
+  ["POST", /^\/customers$/, "Customer added"], ["PATCH", /^\/customers\//, "Customer updated"],
+  ["POST", /^\/plans$/, "Plan added"], ["PATCH", /^\/plans\//, "Plan updated"],
+  ["POST", /^\/users$/, "Team member added"], ["PATCH", /^\/users\//, "Team member updated"],
+  ["POST", /^\/subscriptions$/, "Subscription started"], ["POST", /\/change$/, "Plan or seats changed"],
+  ["POST", /\/resume$/, "Subscription kept"], ["POST", /^\/usage$/, "Usage recorded"], ["POST", /\/void$/, "Invoice voided"],
+];
+/** The app shell listens for this and shows the message briefly. Retries and billing runs report their own outcome. */
+export const TOAST = "planpulse:toast";
+
 /** Runs a write, tracks its state, then refreshes every loaded query so no panel shows stale figures. */
 export function useAction() {
   const { mutate } = useSWRConfig();
@@ -44,6 +54,8 @@ export function useAction() {
     try {
       const out = await api<T>(path, { method, body });
       await mutate(() => true);
+      const done = DONE.find(([m, p]) => m === method && p.test(path));
+      if (done) window.dispatchEvent(new CustomEvent(TOAST, { detail: done[2] }));
       return (out ?? ({} as T));
     } catch (e) {
       setError(e as ApiError);

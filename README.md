@@ -1,20 +1,59 @@
 # PlanPulse
 
-Subscription analytics for revenue operations. PlanPulse manages plans, customers, usage and simulated billing, then shows what recurring revenue is doing and which accounts need a call.
+[![CI](https://github.com/yasmeenmh90-beep/planpulse-subscription-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/yasmeenmh90-beep/planpulse-subscription-analytics/actions/workflows/ci.yml)
 
-Built as the Arrowstack Full Stack Development capstone, Project 3: Subscription Analytics SaaS MVP.
+**Know who to call before they cancel.** PlanPulse runs billing for a subscription business, tracks its recurring revenue, and lists the accounts that need attention, with the reason for each.
 
-![Overview page](docs/screenshots/02-overview.png)
+![Overview: recurring revenue and the accounts to contact](docs/screenshots/02-overview.png)
 
-## What it does
+Next.js 16 · React 19 · TypeScript · PostgreSQL 16 · Drizzle ORM · Zod · Recharts · Tailwind CSS · Vitest · Playwright · Docker
 
-- **Billing engine:** trials, monthly and annual plans, seats, usage overage, prorated changes, account credit, failed-payment retries and cancellation. The payment gateway is simulated and no card data is stored.
-- **Analytics:** MRR and what moved it, churn, net revenue retention, trial conversion, cash collected, retention by cohort, and a list of accounts to contact with the reason for each.
-- **Control:** four roles enforced by the API, an audit log the database refuses to edit, and data checks that compare tables which must agree.
+## The problem
 
-Stack: Next.js 16 (App Router, Node.js runtime), React 19, TypeScript, PostgreSQL 16, Drizzle ORM, Zod, Recharts, Tailwind CSS, Vitest, Playwright.
+Small subscription companies keep plans, invoices and usage in different places. Revenue is added up by hand, and lost customers are noticed after they leave. PlanPulse gives the head of revenue one place to see what changed and who to contact this week.
+
+## Highlights
+
+- **A real billing engine.** Trials, monthly and annual plans, seats, usage overage, prorated changes, account credit, payment retries and cancellation. A late or repeated run never bills a period twice.
+- **Revenue figures you can check.** Every change in monthly recurring revenue (MRR) goes into an append-only ledger, and the total agrees to the cent across four separate calculations.
+- **Four roles, enforced by the API.** 31 endpoint and method pairs are tested signed out and as every role.
+- **An audit log the database protects.** Triggers refuse edits and deletes.
+- **Measured, then improved.** The retention query went from 559 ms to 11.5 ms at ten times the demo data.
+- **101 automated tests,** including accessibility checks in light and dark themes.
+
+Payments are simulated. No card details are stored.
+
+## Screens
+
+| | |
+|---|---|
+| ![Dark theme](docs/screenshots/12-overview-dark.png) Dark theme | ![Trends](docs/screenshots/03-trends.png) What moved revenue |
+| ![Customer page](docs/screenshots/06-customer.png) One customer: plan, usage, invoices | ![Plan change](docs/screenshots/07-plan-change-preview.png) The exact charge, shown before confirming |
+| ![Billing activity](docs/screenshots/09-billing.png) Billing runs and data checks | ![Retention](docs/screenshots/04-retention.png) Retention by first paid month |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  UI["React pages"] --> API["REST API<br/>session, role, validation"]
+  Cron["Hourly scheduler"] --> Engine["Billing engine"]
+  API --> Engine
+  API --> Analytics["Analytics"]
+  Engine --> DB[("PostgreSQL")]
+  Analytics --> DB
+```
+
+The reasoning behind each choice is in [Architecture](docs/ARCHITECTURE.md).
 
 ## Run it
+
+```bash
+git clone https://github.com/yasmeenmh90-beep/planpulse-subscription-analytics.git
+```
+
+```bash
+cd planpulse-subscription-analytics
+```
 
 ### With Docker
 
@@ -128,3 +167,9 @@ docs/                    see below
 - **"This request came from another site"**: `APP_ORIGIN` must match the address in the browser, port included.
 - **Sign-in succeeds but returns to the sign-in page**: `COOKIE_SECURE=true` needs HTTPS. Set it to `false` for plain HTTP on a local network.
 - **"Too many failed sign-ins"**: wait 15 minutes, or reseed the demo.
+
+## Limits
+
+This is an MVP. It has no real payments, refunds or taxes, and serves one company per deployment. The full list and the plan for production are in [Limits and roadmap](docs/LIMITS_AND_ROADMAP.md).
+
+Built for the Arrowstack Full Stack Development internship, Project 3. Developed with help from Claude Code.

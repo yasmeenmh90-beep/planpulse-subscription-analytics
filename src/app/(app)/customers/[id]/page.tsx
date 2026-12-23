@@ -7,7 +7,7 @@ import { EventList } from "@/components/event-list";
 import { InvoiceTable } from "@/components/invoice-table";
 import { useCan } from "@/components/session";
 import { CancelForm, ChangeForm, StartForm, UsageForm } from "@/components/subscription-forms";
-import { Badge, Card, ErrorNote, Load, PageHeader, Status } from "@/components/ui";
+import { Avatar, Badge, Card, ErrorNote, Load, PageHeader, Status } from "@/components/ui";
 import { useAction, useApi } from "@/lib/api";
 import { date, money, num, sentence } from "@/lib/format";
 import type { BillingEvent, CustomerDetail, InvoiceRow, Paged, UsageRow } from "@/lib/types";
@@ -28,7 +28,7 @@ export default function CustomerPage() {
     <>
       <p className="mb-3 text-sm"><Link className="link" href="/customers">All customers</Link></p>
       <Load q={q}>{({ customer: c, subscription: s, pastSubscriptions: past, openInvoices }) => (<>
-        <PageHeader title={<span className="flex flex-wrap items-center gap-3">{c.name}<Status value={s?.status ?? (past.length ? "canceled" : "none")} />{s?.cancelAtPeriodEnd && <Badge tone="warn">Leaving on {date(s.currentPeriodEnd)}</Badge>}{c.archivedAt && <Badge tone="quiet">Archived</Badge>}</span>} sub={`${c.email}, ${c.country}. Customer since ${date(c.createdAt)}`}>
+        <PageHeader title={<span className="flex flex-wrap items-center gap-3"><Avatar name={c.name} large />{c.name}<Status value={s?.status ?? (past.length ? "canceled" : "none")} />{s?.cancelAtPeriodEnd && <Badge tone="warn">Leaving on {date(s.currentPeriodEnd)}</Badge>}{c.archivedAt && <Badge tone="quiet">Archived</Badge>}</span>} sub={`${c.email}, ${c.country}. Customer since ${date(c.createdAt)}`}>
           {can("customers:write") && <button className="btn" onClick={() => setDialog("edit")}>Edit</button>}
           {can("customers:write") && !s && <button className="btn" disabled={act.busy} onClick={() => act.run(`/customers/${id}`, { archived: !c.archivedAt }, "PATCH")}>{c.archivedAt ? "Restore" : "Archive"}</button>}
           {can("usage:write") && s && <button className="btn" onClick={() => setDialog("usage")}>Record usage</button>}
@@ -81,8 +81,8 @@ const Fact = ({ k, v }: { k: string; v: string }) => <div><dt className="text-sm
 
 function UsageMeter({ used, included, overageUnits, overageCents, trial }: { used: number; included: number; overageUnits: number; overageCents: number; trial: boolean }) {
   const share = included ? used / included : used > 0 ? 1 : 0;
-  const color = share >= 1 ? "#dc3c3d" : share >= 0.8 ? "#fbb315" : "#257de0";
-  const track = share >= 1 ? "#fcebea" : share >= 0.8 ? "#fdf1d8" : "#cce3fd";
+  const color = share >= 1 ? "#dc3c3d" : share >= 0.8 ? "#fbb315" : "var(--s-new)";
+  const track = share >= 1 ? "var(--bad-wash)" : share >= 0.8 ? "var(--warn-wash)" : "var(--meter)";
   return (
     <div className="mt-6">
       <div className="flex flex-wrap justify-between gap-2 text-sm"><span className="font-medium">Usage this period</span><span className="tabular-nums text-ink-2">{num(used)} of {num(included)} units</span></div>

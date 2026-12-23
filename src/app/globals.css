@@ -1,33 +1,106 @@
 @import "tailwindcss";
 @import "@fontsource-variable/instrument-sans";
 
-@theme {
+@theme inline {
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
-  --color-plane: #f3f5f8;
-  --color-surface: #ffffff;
-  --color-ink: #17202b;
-  --color-ink-2: #566273;
-  --color-line: #dfe4ea;
-  --color-line-strong: #b9c2cd;
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-good-wash: var(--good-wash);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+  --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
+  /* Fixed in both themes: these always sit under white text. */
   --color-nav: #15202b;
-  --color-accent: #1b64be;
-  --color-accent-deep: #0f4a96;
-  --color-accent-wash: #e8f1fc;
-  --color-good: #006c10;
-  --color-good-wash: #e5f5e7;
-  --color-warn: #7d5200;
-  --color-warn-wash: #fdf1d8;
-  --color-bad: #b3261e;
-  --color-bad-wash: #fcebea;
+  --color-solid: #1b64be;
+  --color-solid-deep: #0f4a96;
+  --color-danger: #b3261e;
 }
 
 :root {
   color-scheme: light;
+  --plane: #f2f4f7;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --ink-2: #566273;
+  --line: #dfe4ea;
+  --line-strong: #b9c2cd;
+  --accent: #1b64be;
+  --accent-wash: #e8f1fc;
+  --accent-ink: #0f4a96;
+  --good: #006c10;
+  --good-wash: #e5f5e7;
+  --warn: #7d5200;
+  --warn-wash: #fdf1d8;
+  --bad: #b3261e;
+  --bad-wash: #fcebea;
   --s-new: #257de0;
   --s-expansion: #00b894;
   --s-reactivation: #6a4ce2;
   --s-contraction: #f2a600;
   --s-churn: #ec4647;
+  --grid: #e6eaef;
+  --meter: #cce3fd;
+  --shadow: 0 1px 2px rgb(23 32 43 / 0.05);
+  --r0: #cce3fd; --ri0: #10161d;
+  --r1: #b6d5f8; --ri1: #10161d;
+  --r2: #9dc8f7; --ri2: #10161d;
+  --r3: #84b9f3; --ri3: #10161d;
+  --r4: #6aabf1; --ri4: #10161d;
+  --r5: #519ced; --ri5: #10161d;
+  --r6: #338ced; --ri6: #10161d;
+  --r7: #2370cd; --ri7: #ffffff;
+  --r8: #1b64be; --ri8: #ffffff;
+  --r9: #1757ac; --ri9: #ffffff;
+  --r10: #0f4a96; --ri10: #ffffff;
+  --r11: #0e3d7e; --ri11: #ffffff;
+}
+/* Chosen for the dark surface rather than inverted. The series colours pass the same colour-blindness checks. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0e141b;
+  --surface: #161d26;
+  --ink: #e9edf2;
+  --ink-2: #a0abb9;
+  --line: #27313d;
+  --line-strong: #465363;
+  --accent: #7db4f5;
+  --accent-wash: #17304f;
+  --accent-ink: #b6d5f8;
+  --good: #62cf65;
+  --good-wash: #14311a;
+  --warn: #f0b94a;
+  --warn-wash: #3a2b0c;
+  --bad: #ff8f88;
+  --bad-wash: #431c1b;
+  --s-new: #338ced;
+  --s-expansion: #00a888;
+  --s-reactivation: #9887ef;
+  --s-contraction: #d28e05;
+  --s-churn: #e24d8b;
+  --grid: #222b36;
+  --meter: #1c3a5e;
+  --shadow: none;
+  --r0: #0e3d7e; --ri0: #ffffff;
+  --r1: #0f4a96; --ri1: #ffffff;
+  --r2: #1757ac; --ri2: #ffffff;
+  --r3: #1b64be; --ri3: #ffffff;
+  --r4: #2370cd; --ri4: #ffffff;
+  --r5: #338ced; --ri5: #10161d;
+  --r6: #519ced; --ri6: #10161d;
+  --r7: #6aabf1; --ri7: #10161d;
+  --r8: #84b9f3; --ri8: #10161d;
+  --r9: #9dc8f7; --ri9: #10161d;
+  --r10: #b6d5f8; --ri10: #10161d;
+  --r11: #cce3fd; --ri11: #10161d;
 }
 
 body { background: var(--color-plane); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
@@ -38,14 +111,15 @@ button:disabled { cursor: not-allowed; }
 .recharts-surface:focus-visible, .recharts-wrapper :focus:not(:focus-visible) { outline: none; }
 
 @layer components {
-  .card { @apply rounded-lg border border-line bg-surface; }
+  .card { @apply rounded-xl border border-line bg-surface; box-shadow: var(--shadow); }
   .input { @apply w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-ink placeholder:text-ink-2/70 aria-invalid:border-bad; }
   .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-plane disabled:opacity-55; }
-  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-deep; }
-  .btn-danger { @apply border-bad bg-bad text-white hover:bg-bad/90; }
+  .btn-primary { @apply bg-solid text-white hover:bg-solid-deep; border-color: var(--color-solid); }
+  .btn-danger { @apply bg-danger text-white hover:bg-danger/85; border-color: var(--color-danger); }
   .table { @apply w-full border-collapse text-sm; }
   .table th { @apply whitespace-nowrap border-b border-line px-4 py-2.5 text-left font-medium text-ink-2; }
   .table td { @apply border-b border-line px-4 py-3 align-middle; }
+  .table tbody tr { @apply transition-colors hover:bg-plane/70; }
   .table tbody tr:last-child td { @apply border-b-0; }
   .table :is(th, td):first-child { @apply pl-5; }
   .table :is(th, td):last-child { @apply pr-5; }
@@ -56,5 +130,7 @@ button:disabled { cursor: not-allowed; }
 /* Contains visually hidden labels, which are absolutely positioned and would otherwise widen the page. */
 .overflow-x-auto { position: relative; }
 dialog { margin: auto; }
-dialog::backdrop { background: rgb(21 32 43 / 0.45); }
+dialog::backdrop { background: rgb(8 12 17 / 0.55); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.toast, dialog[open] { animation: rise 0.18s ease-out; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

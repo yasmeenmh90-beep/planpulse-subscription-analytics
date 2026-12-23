@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useDeferredValue, useState } from "react";
 import { CustomerForm } from "@/components/customer-form";
 import { useCan } from "@/components/session";
-import { Badge, Load, PageHeader, Pager, Status } from "@/components/ui";
+import { Avatar, Badge, Load, PageHeader, Pager, Status } from "@/components/ui";
 import { qs, useApi } from "@/lib/api";
 import { date, money } from "@/lib/format";
 import type { CustomerRow, Paged, Plan } from "@/lib/types";
@@ -42,7 +42,7 @@ export default function CustomersPage() {
             <thead><tr><th>Customer</th><th>Status</th><th>Plan</th><th className="n">Seats</th><th className="n">MRR</th><th>Added</th></tr></thead>
             <tbody>{d.items.map((c) => (
               <tr key={c.id}>
-                <td><Link className="link" href={`/customers/${c.id}`}>{c.name}</Link><span className="block text-ink-2">{c.email}</span></td>
+                <td><span className="flex items-center gap-3"><Avatar name={c.name} /><span><Link className="link" href={`/customers/${c.id}`}>{c.name}</Link><span className="block text-ink-2">{c.email}</span></span></span></td>
                 <td><span className="flex flex-wrap gap-1"><Status value={c.status} />{c.cancelAtPeriodEnd && <Badge tone="warn">Leaving</Badge>}</span></td>
                 <td>{c.planName ?? "None"}</td><td className="n">{c.seats ?? 0}</td><td className="n">{money(c.mrrCents)}</td><td className="whitespace-nowrap">{date(c.createdAt)}</td>
               </tr>))}</tbody>
