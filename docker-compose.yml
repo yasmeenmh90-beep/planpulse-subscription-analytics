@@ -1,0 +1,31 @@
+# Local demo stack. `docker compose up --build`, then `docker compose run --rm migrate npm run db:seed` for demo data.
+x-env: &env
+  DATABASE_URL: postgres://planpulse:${POSTGRES_PASSWORD:-planpulse}@db:5432/planpulse
+  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  BILLING_TEST_CLOCK: ${BILLING_TEST_CLOCK:-true}
+  SHOW_DEMO_LOGINS: ${SHOW_DEMO_LOGINS:-true}
+  SEED_PASSWORD: ${SEED_PASSWORD:-PlanPulse-demo-1}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: planpulse, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-planpulse}", POSTGRES_DB: planpulse }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U planpulse"], interval: 3s, retries: 20 }
+  migrate:
+    build: { context: ., target: tools }
+    environment: *env
+    depends_on: { db: { condition: service_healthy } }
+  app:
+    build: { context: ., target: app }
+    environment: *env
+    ports: ["3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  scheduler:
+    build: { context: ., target: tools }
+    environment: *env
+    command: ["sh", "-c", "while true; do npm run -s billing:run; sleep 3600; done"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+volumes: { db: {} }

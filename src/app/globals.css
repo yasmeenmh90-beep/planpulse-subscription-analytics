@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-plane: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-ink: #17202b;
+  --color-ink-2: #566273;
+  --color-line: #dfe4ea;
+  --color-line-strong: #b9c2cd;
+  --color-nav: #15202b;
+  --color-accent: #1b64be;
+  --color-accent-deep: #0f4a96;
+  --color-accent-wash: #e8f1fc;
+  --color-good: #006c10;
+  --color-good-wash: #e5f5e7;
+  --color-warn: #7d5200;
+  --color-warn-wash: #fdf1d8;
+  --color-bad: #b3261e;
+  --color-bad-wash: #fcebea;
+}
+
+:root {
+  color-scheme: light;
+  --s-new: #257de0;
+  --s-expansion: #00b894;
+  --s-reactivation: #6a4ce2;
+  --s-contraction: #f2a600;
+  --s-churn: #ec4647;
+}
+
+body { background: var(--color-plane); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
+h1, h2, h3 { text-wrap: balance; }
+button, select, summary, [role="button"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.recharts-surface:focus-visible, .recharts-wrapper :focus:not(:focus-visible) { outline: none; }
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .input { @apply w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-ink placeholder:text-ink-2/70 aria-invalid:border-bad; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-plane disabled:opacity-55; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-deep; }
+  .btn-danger { @apply border-bad bg-bad text-white hover:bg-bad/90; }
+  .table { @apply w-full border-collapse text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-line px-4 py-2.5 text-left font-medium text-ink-2; }
+  .table td { @apply border-b border-line px-4 py-3 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .table :is(th, td):first-child { @apply pl-5; }
+  .table :is(th, td):last-child { @apply pr-5; }
+  .table .n { @apply text-right tabular-nums; }
+  .link { @apply font-medium text-accent hover:underline; }
+}
+
+/* Contains visually hidden labels, which are absolutely positioned and would otherwise widen the page. */
+.overflow-x-auto { position: relative; }
+dialog { margin: auto; }
+dialog::backdrop { background: rgb(21 32 43 / 0.45); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

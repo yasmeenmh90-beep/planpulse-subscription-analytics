@@ -1,0 +1,32 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: planpulse, POSTGRES_PASSWORD: planpulse, POSTGRES_DB: planpulse_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U planpulse" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgres://planpulse:planpulse@localhost:5432/planpulse_test
+      TEST_DATABASE_URL: postgres://planpulse:planpulse@localhost:5432/planpulse_test
+      E2E_DATABASE_URL: postgres://planpulse:planpulse@localhost:5432/planpulse_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Migrations match the schema
+        run: npx drizzle-kit generate && test -z "$(git status --porcelain drizzle)"
+      - run: PGPASSWORD=planpulse psql -h localhost -U planpulse -d planpulse_test -c "create database planpulse_e2e"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
