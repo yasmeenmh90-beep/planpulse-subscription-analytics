@@ -33,15 +33,7 @@ Payments are simulated. No card details are stored.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-  UI["React pages"] --> API["REST API<br/>session, role, validation"]
-  Cron["Hourly scheduler"] --> Engine["Billing engine"]
-  API --> Engine
-  API --> Analytics["Analytics"]
-  Engine --> DB[("PostgreSQL")]
-  Analytics --> DB
-```
+<img src="docs/diagrams/overview.png" alt="How PlanPulse fits together: pages and scheduler, REST API, billing engine, analytics and PostgreSQL" width="900">
 
 The reasoning behind each choice is in [Architecture](docs/ARCHITECTURE.md).
 
@@ -162,6 +154,7 @@ docs/                    see below
 | [User guide](docs/USER_GUIDE.md) | Everyday tasks and a ten-minute demo script |
 | [Limits and roadmap](docs/LIMITS_AND_ROADMAP.md) | Known gaps and what production needs |
 | [Viva notes](docs/VIVA_NOTES.md) | Starting points for the interview questions |
+| [Work log](docs/WORK_LOG.md) | Dated progress |
 | [Presentation](docs/PlanPulse-presentation.pptx) | Ten slides with speaker notes |
 
 ## Troubleshooting

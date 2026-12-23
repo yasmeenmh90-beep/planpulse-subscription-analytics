@@ -45,6 +45,7 @@ Small subscription businesses keep plans, invoices and usage in different places
 | Limitations and next improvements | Done | [Limits and roadmap](LIMITS_AND_ROADMAP.md) |
 | Presentation or demo | Done | `PlanPulse-presentation.pptx`, demo script in the [user guide](USER_GUIDE.md) |
 | Version control | Done | Git history |
+| Dated work log | Done | [Work log](WORK_LOG.md) |
 | Mentor review (week 3) | **Not done** | Needs your mentor |
 
 ## Advanced challenges

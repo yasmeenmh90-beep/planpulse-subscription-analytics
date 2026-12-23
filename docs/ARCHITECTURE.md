@@ -1,16 +1,6 @@
 # Architecture
 
-```mermaid
-flowchart LR
-  UI["React pages"] -->|JSON over HTTPS| R["route() wrapper<br/>origin, session, permission,<br/>validation, errors, log"]
-  Cron["Scheduler"] --> E
-  R --> S["Services<br/>customers, plans, users"]
-  R --> E["Billing engine"]
-  R --> A["Analytics"]
-  S --> DB[("PostgreSQL")]
-  E --> DB
-  A --> DB
-```
+<img src="diagrams/request-flow.png" alt="Request flow through the route wrapper to services, billing engine, analytics and PostgreSQL" width="900">
 
 One Next.js application serves the pages and the API. Pages load and change data only through `/api/v1`, so anything the UI can do is available to another client.
 
@@ -18,18 +8,7 @@ Every endpoint goes through `route()` in `src/server/http/route.ts`. Each endpoi
 
 ## Data model
 
-```mermaid
-erDiagram
-  users ||--o{ sessions : has
-  customers ||--o{ subscriptions : has
-  plans ||--o{ subscriptions : prices
-  subscriptions ||--o{ usage_records : records
-  subscriptions ||--o{ invoices : bills
-  invoices ||--|{ invoice_lines : contains
-  invoices ||--o{ payments : attempts
-  subscriptions ||--o{ mrr_movements : changes
-  customers ||--o{ billing_events : logs
-```
+<img src="diagrams/data-model.png" alt="Data model: users, customers, plans, subscriptions, usage, invoices, payments and events" width="541">
 
 Also: `audit_logs`, `login_attempts` and the single-row `billing_clock`.
 

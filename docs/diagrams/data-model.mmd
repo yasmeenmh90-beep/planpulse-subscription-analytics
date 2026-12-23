@@ -1,0 +1,10 @@
+erDiagram
+  users ||--o{ sessions : has
+  customers ||--o{ subscriptions : has
+  plans ||--o{ subscriptions : prices
+  subscriptions ||--o{ usage_records : records
+  subscriptions ||--o{ invoices : bills
+  invoices ||--|{ invoice_lines : contains
+  invoices ||--o{ payments : attempts
+  subscriptions ||--o{ mrr_movements : changes
+  customers ||--o{ billing_events : logs

@@ -1,0 +1,9 @@
+flowchart LR
+  UI["React pages"] -->|JSON over HTTPS| R["route() wrapper<br/>origin, session, permission,<br/>validation, errors, log"]
+  Cron["Scheduler"] --> E
+  R --> S["Services<br/>customers, plans, users"]
+  R --> E["Billing engine"]
+  R --> A["Analytics"]
+  S --> DB[("PostgreSQL")]
+  E --> DB
+  A --> DB

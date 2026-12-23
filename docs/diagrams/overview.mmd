@@ -1,0 +1,7 @@
+flowchart LR
+  UI["React pages"] --> API["REST API<br/>session, role, validation"]
+  Cron["Hourly scheduler"] --> Engine["Billing engine"]
+  API --> Engine
+  API --> Analytics["Analytics"]
+  Engine --> DB[("PostgreSQL")]
+  Analytics --> DB
