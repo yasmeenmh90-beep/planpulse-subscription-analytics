@@ -65,7 +65,7 @@ docker compose up --build -d
 docker compose run --rm migrate npm run db:seed
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3100. If that port is taken, choose another: `APP_PORT=3200 docker compose up -d`.
 
 ### With Node.js
 
@@ -98,6 +98,8 @@ You need Node.js 20.9 or newer (22 recommended) and PostgreSQL 16.
    ```bash
    npm run dev
    ```
+
+   Open http://localhost:3000.
 
 ### Sign in
 

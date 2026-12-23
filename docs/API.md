@@ -62,6 +62,7 @@ The request ID also appears in the `X-Request-Id` header, the server log and the
 ## Example
 
 ```bash
+# With Docker, use port 3100 instead of 3000.
 curl -c cookies.txt -H "Content-Type: application/json" -d '{"email":"analyst@planpulse.example","password":"PlanPulse-demo-1"}' http://localhost:3000/api/v1/auth/login
 ```
 

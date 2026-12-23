@@ -1,7 +1,8 @@
 # Local demo stack. `docker compose up --build`, then `docker compose run --rm migrate npm run db:seed` for demo data.
+# Opens on http://localhost:3100. Set APP_PORT to use another port.
 x-env: &env
   DATABASE_URL: postgres://planpulse:${POSTGRES_PASSWORD:-planpulse}@db:5432/planpulse
-  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:${APP_PORT:-3100}}
   COOKIE_SECURE: ${COOKIE_SECURE:-false}
   BILLING_TEST_CLOCK: ${BILLING_TEST_CLOCK:-true}
   SHOW_DEMO_LOGINS: ${SHOW_DEMO_LOGINS:-true}
@@ -20,7 +21,7 @@ services:
   app:
     build: { context: ., target: app }
     environment: *env
-    ports: ["3000:3000"]
+    ports: ["${APP_PORT:-3100}:3000"]
     depends_on: { migrate: { condition: service_completed_successfully } }
   scheduler:
     build: { context: ., target: tools }
